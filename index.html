@@ -417,9 +417,54 @@ function renderAdmin(){
   const deps=S.departments.map(d=>`<option>${esc(d)}</option>`).join('');
   let h=`<div class="grid2"><div class="panel"><h3>Novo usuário</h3><label for="uname">Nome</label><input id="uname"><label for="uemail">E-mail (login)</label><input id="uemail" type="email"><label for="upass">Senha inicial (mín. 12 caracteres)</label><input id="upass" type="text" autocomplete="off"><label for="urole">Perfil</label><select id="urole"><option value="consultor">Consultor</option><option value="supervisor">Supervisor</option><option value="financeiro">Financeiro</option><option value="administrador">Administrador</option></select><label for="udep">Departamento</label><input id="udep" list="depList" value="Comercial"><datalist id="depList">${deps}</datalist><p class="muted" style="font-size:13px">No primeiro acesso a pessoa é obrigada a trocar a senha.</p><button onclick="newUser(this)">Criar usuário</button></div>
   <div class="panel"><h3>Distribuir lead</h3><label for="lname">Cliente</label><input id="lname"><label for="lphone">Telefone</label><input id="lphone"><label for="lbank">Banco do contrato</label><input id="lbank" placeholder="Ex.: Itaú, Bradesco, Santander"><label for="lproduct">Produto</label><input id="lproduct" placeholder="Ex.: revisão de juros do financiamento"><label for="lorigin">Origem</label><input id="lorigin" placeholder="Ex.: Meta Ads, indicação"><label for="ldep">Departamento</label><select id="ldep" onchange="fillAssign()">${deps}</select><label for="lassign">Consultor</label><select id="lassign"></select><label for="lnotes">Observação</label><input id="lnotes"><label class="chk"><input id="ldup" type="checkbox"> Permitir telefone duplicado (outra operação do mesmo cliente)</label><button onclick="newLead(this)">Distribuir lead</button></div></div>`;
+  h+=`<div class="sec-t">Importar leads em lote</div><div class="panel"><div class="grid2" style="margin-top:0"><div style="min-width:0">
+    <p class="muted" style="margin-top:0;font-size:14px">Na sua planilha, selecione as linhas (com ou sem o cabeçalho), copie e cole abaixo. Também aceita arquivo <b>.csv</b>. Colunas reconhecidas: <b>nome</b>, <b>telefone</b>, banco, produto, origem, observação. Sem cabeçalho, a ordem é: nome, telefone, banco, produto, origem.</p>
+    <label for="impTxt">Cole aqui as linhas da planilha</label><textarea id="impTxt" style="min-height:150px;font-family:ui-monospace,monospace;font-size:13px" oninput="impPreview()" placeholder="Maria Santos&#9;(11) 99999-0000&#9;Itaú&#10;José Pereira&#9;(11) 98888-7777&#9;Bradesco"></textarea>
+    <label for="impFile">ou escolha um arquivo .csv</label><input id="impFile" type="file" accept=".csv,.txt" onchange="impLoadFile(this)">
+  </div><div style="min-width:0">
+    <label for="impDep">Departamento</label><select id="impDep" onchange="fillImpAssign()">${deps}</select>
+    <label for="impCons">Distribuir para</label><select id="impCons"></select>
+    <label for="impOrig">Origem (se a planilha não tiver)</label><input id="impOrig" placeholder="Ex.: Meta Ads novembro">
+    <div id="impPrev" class="muted" style="font-size:14px">Cole as linhas para ver a prévia.</div>
+    <button id="btnImp" style="margin-top:12px" onclick="impRun(this)" disabled>Importar e distribuir</button>
+  </div></div></div>`;
   h+=`<div class="sec-t">Usuários</div>`+table(['Nome','E-mail','Perfil','Departamento','Situação','Senha',''],S.users.map((u,i)=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(ROLE_LABEL[u.role]||u.role)}</td><td>${esc(u.department)}</td><td>${tag(u.active?'Ativo':'Inativo')}</td><td>${u.mustChange?'<span class="tag a">troca pendente</span>':'<span class="muted">ok</span>'}</td><td class="act"><button class="sm sec" onclick="userForm(${i})">Editar</button></td></tr>`),'Nenhum usuário.');
   h+=`<div class="sec-t">Auditoria (últimas ações)</div>`+table(['Quando','Usuário','Ação','Ref.','Detalhe'],(S.audit||[]).slice(0,100).map(a=>`<tr><td>${dtt(a.date)}</td><td>${esc(a.user)}</td><td>${esc(a.action)}</td><td>${esc(a.ref)}</td><td><small>${esc(a.detail)}</small></td></tr>`),'Nenhuma ação registrada.');
-  $('content').innerHTML=h;fillAssign();
+  $('content').innerHTML=h;fillAssign();fillImpAssign();
+}
+
+/* ---------- importação em lote ---------- */
+let IMP=[];
+function fillImpAssign(){const d=v('impDep');const cs=S.users.filter(u=>u.role==='consultor'&&u.active&&u.department===d);$('impCons').innerHTML=`<option value="">Dividir por igual entre ${cs.length} consultor(es)</option>`+cs.map(c=>`<option value="${esc(c.id)}">Só para ${esc(c.name)}</option>`).join('')}
+function parseRows(txt){
+  const lines=txt.replace(/\r/g,'').split('\n').filter(l=>l.trim());if(!lines.length)return [];
+  const d=lines[0].includes('\t')?'\t':(lines[0].split(';').length>lines[0].split(',').length?';':',');
+  const split=l=>{if(d==='\t')return l.split('\t');const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const c=l[i];if(c==='"'){if(q&&l[i+1]==='"'){cur+='"';i++}else q=!q}else if(c===d&&!q){out.push(cur);cur=''}else cur+=c}out.push(cur);return out};
+  return lines.map(l=>split(l).map(x=>x.trim()));
+}
+function impBuild(){
+  const rows=parseRows(v('impTxt'));if(!rows.length)return [];
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const MAP={nome:/^(nome|cliente|nome completo|nome do cliente)$/,telefone:/^(telefone|celular|fone|whatsapp|tel|contato|numero)$/,banco:/^banco/,produto:/^produto/,origem:/^(origem|fonte|campanha)$/,obs:/^(obs|observacao|observacoes|nota)$/};
+  const head=rows[0].map(norm);let idx={};
+  head.forEach((h,i)=>{for(const k in MAP)if(idx[k]===undefined&&MAP[k].test(h))idx[k]=i});
+  let data=rows;
+  if(idx.nome!==undefined)data=rows.slice(1);else idx={nome:0,telefone:1,banco:2,produto:3,origem:4};
+  return data.map(r=>{const o={};for(const k in idx){const x=r[idx[k]];if(x)o[k]=x}return o}).filter(o=>Object.keys(o).length);
+}
+function impPreview(){
+  IMP=impBuild();const b=$('btnImp');b.disabled=!IMP.length;
+  if(!IMP.length){$('impPrev').innerHTML='Cole as linhas para ver a prévia.';return}
+  const sem=IMP.filter(x=>!x.nome).length;
+  $('impPrev').innerHTML=`<b style="color:var(--txt)">${IMP.length} lead(s) encontrados</b>${sem?` • <span style="color:var(--amber)">${sem} sem nome (serão ignorados)</span>`:''}<div class="tbl" style="margin-top:8px"><table><thead><tr><th>Nome</th><th>Telefone</th><th>Banco</th></tr></thead><tbody>${IMP.slice(0,5).map(x=>`<tr><td>${esc(x.nome||'—')}</td><td>${esc(x.telefone||'—')}</td><td>${esc(x.banco||'—')}</td></tr>`).join('')}</tbody></table></div>${IMP.length>5?`<small>e mais ${IMP.length-5}…</small>`:''}`;
+}
+function impLoadFile(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('impTxt').value=String(r.result);impPreview()};r.readAsText(f,'utf-8')}
+function impRun(btn){
+  if(!IMP.length)return;const req=rid();
+  busy(btn,async()=>{const r=await api('adm_importar_leads',{leads:IMP,departamento:v('impDep'),consultor_id:v('impCons'),origem:v('impOrig'),request_id:req});
+    const por=Object.entries(r.porConsultor||{}).map(([n,q])=>n+': '+q).join(', ');
+    $('impTxt').value='';IMP=[];
+    await after(`${r.criados} lead(s) importados${por?' ('+por+')':''}${r.duplicados?` • ${r.duplicados} telefone(s) já em aberto ignorados`:''}${r.invalidos?` • ${r.invalidos} sem nome`:''}`)});
 }
 function fillAssign(){const d=v('ldep');$('lassign').innerHTML='<option value="">Automático (rodízio)</option>'+S.users.filter(u=>u.role==='consultor'&&u.active&&u.department===d).map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}
 function newUser(btn){const req=rid();busy(btn,async()=>{const r=await api('adm_criar_usuario',{nome:v('uname'),email:v('uemail'),senha:v('upass'),perfil:v('urole'),departamento:v('udep'),request_id:req});['uname','uemail','upass'].forEach(i=>$(i).value='');await after('Usuário criado: '+r.email)})}
