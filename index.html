@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>METTA X</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090a0a'/%3E%3Cpath d='M18 46 46 18M18 18l28 28' stroke='%2322c55e' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a0a;--side:#0f1110;--panel:#141716;--panel2:#1a1e1c;--line:#262b29;--txt:#e8eeeb;--mut:#8b9691;--green:#22c55e;--green2:#16a34a;--gsoft:rgba(34,197,94,.12);--red:#f87171;--rsoft:rgba(248,113,113,.12);--amber:#fbbf24;--asoft:rgba(251,191,36,.12);--blue:#60a5fa}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Barlow,Inter,Arial,sans-serif;font-size:15px}
+button,input,select,textarea{font:inherit}
+button{background:var(--green);color:#04110a;border:0;border-radius:9px;padding:10px 15px;cursor:pointer;font-weight:600;font-family:'Barlow Condensed',Barlow,sans-serif;letter-spacing:.3px;font-size:15px}
+button:hover{background:#2fd26a}
+button:disabled{opacity:.45;cursor:wait}
+button.sec{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+button.sec:hover{border-color:var(--green)}
+button.danger{background:var(--red);color:#1a0505}
+button.sm{padding:6px 10px;font-size:13px;border-radius:7px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#0d0f0e;color:var(--txt);margin:5px 0 12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
+textarea{min-height:80px;resize:vertical}
+label{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;font-family:'Barlow Condensed',sans-serif;font-weight:600}
+.chk{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-family:Barlow;font-size:14px;color:var(--txt);margin:4px 0 12px}
+.chk input{width:auto;margin:0}
+.brand{font-family:'Bebas Neue',sans-serif;letter-spacing:2px;font-size:34px;line-height:1}
+.brand b{color:var(--green);font-weight:400}
+.login{max-width:400px;margin:11vh auto;background:var(--panel);padding:34px;border-radius:18px;border:1px solid var(--line)}
+.login .brand{font-size:52px;margin-bottom:4px}
+.layout{display:flex;min-height:100vh}
+.side{width:230px;background:var(--side);padding:22px 16px;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.side .who{margin:14px 0 18px;padding:12px;background:var(--panel);border-radius:10px;font-size:13px}
+.side .who b{display:block;font-size:15px}
+.nav button{display:block;width:100%;text-align:left;margin:4px 0;background:transparent;color:#c9d3ce;border:0;font-size:16px;padding:10px 12px}
+.nav button:hover{background:var(--panel)}
+.nav button.on{background:var(--gsoft);color:var(--green)}
+.side .out{margin-top:auto}
+.main{flex:1;padding:26px 30px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:1.5px;font-size:38px;margin:0}
+h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.5px;margin:0 0 12px;font-size:19px}
+.test{background:var(--rsoft);color:var(--red);border:1px solid var(--red);padding:8px 14px;border-radius:10px;font-weight:600;margin-bottom:14px}
+.sec-t{font-family:'Barlow Condensed',sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:1px;font-size:13px;margin:22px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;font-family:'Barlow Condensed',sans-serif;font-weight:600}
+.card strong{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(24px,2.1vw,30px);letter-spacing:.5px;margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card small{color:var(--mut)}
+.card.g strong{color:var(--green)}.card.a strong{color:var(--amber)}.card.r strong{color:var(--red)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:10px 0 4px}
+.filters>div{min-width:150px;flex:1}
+.filters input,.filters select{margin-bottom:0}
+.tbl{width:100%;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.6px;font-size:12px;color:var(--mut);padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel2)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.act{white-space:nowrap}
+td.act button{margin:2px}
+.muted{color:var(--mut)}
+.tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600;background:var(--panel2);color:var(--mut);white-space:nowrap}
+.tag.g{background:var(--gsoft);color:var(--green)}.tag.a{background:var(--asoft);color:var(--amber)}.tag.r{background:var(--rsoft);color:var(--red)}.tag.b{background:rgba(96,165,250,.12);color:var(--blue)}
+.lead{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}
+.lead .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lead .bt{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.chart{display:flex;gap:14px;align-items:flex-end;height:190px;padding:10px 4px 0}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.chart .bars{flex:1;display:flex;gap:4px;align-items:flex-end;width:100%;justify-content:center}
+.chart .bar{width:42%;max-width:26px;border-radius:5px 5px 0 0;background:var(--green);min-height:2px}
+.chart .bar.b2{background:#3f4a45}
+.chart .lb{font-size:12px;color:var(--mut);font-family:'Barlow Condensed',sans-serif}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.empty{padding:26px;text-align:center;color:var(--mut)}
+.err{color:var(--red);white-space:pre-wrap;min-height:18px}
+.hidden{display:none!important}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-start;justify-content:center;padding:6vh 14px;z-index:50;overflow-y:auto}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;width:100%;max-width:520px;padding:22px}
+.modal .ft{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;background:var(--panel2);padding:12px;border-radius:10px;margin-bottom:14px}
+.kv span{color:var(--mut)}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:16px}
+.tl .ev{position:relative;padding:4px 0 14px}
+.tl .ev:before{content:'';position:absolute;left:-22px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--green)}
+#toast{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:8px;max-width:380px}
+.toast{padding:12px 16px;border-radius:10px;background:var(--panel2);border:1px solid var(--green);font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast.err{border-color:var(--red);color:#ffd2d2}
+.sumbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+@media(max-width:760px){.layout{display:block}.side{width:100%;border-right:0;border-bottom:1px solid var(--line)}.nav{display:flex;flex-wrap:wrap;gap:4px}.nav button{width:auto;margin:0}.side .out{margin-top:10px}.main{padding:16px}h1{font-size:30px}.card strong{font-size:26px}}
+.prog{height:12px;background:var(--panel2);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:8px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:12px}
+.tier{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel2);font-variant-numeric:tabular-nums}
+.tier b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:22px;letter-spacing:1px}
+.tier small{color:var(--mut)}
+.tier.hit{border-color:var(--green);background:var(--gsoft)}
+.tier.next{border-color:var(--amber);border-style:dashed}
+.big{font-family:'Bebas Neue',sans-serif;font-size:46px;letter-spacing:1px;line-height:1;color:var(--green)}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+td,th{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div id="auth" class="login">
+  <div class="brand">METTA <b>X</b></div>
+  <p class="muted" style="margin-top:0">Gestão comercial e financeira</p>
+  <label for="email">E-mail</label><input id="email" type="email" autocomplete="username">
+  <label for="password">Senha</label><input id="password" type="password" autocomplete="current-password">
+  <button id="btnLogin" onclick="signin(this)" style="width:100%">Entrar</button>
+  <p id="loginError" class="err"></p>
+</div>
+<div id="changePasswordBox" class="login hidden">
+  <div class="brand">METTA <b>X</b></div>
+  <h3 style="margin-top:14px">Definir nova senha</h3>
+  <p class="muted">Por segurança, troque a senha temporária antes de acessar o sistema.</p>
+  <label for="newPassword">Nova senha (mínimo 12 caracteres)</label><input id="newPassword" type="password" autocomplete="new-password">
+  <label for="confirmPassword">Confirmar nova senha</label><input id="confirmPassword" type="password" autocomplete="new-password">
+  <button onclick="changePassword(this)">Salvar nova senha</button>
+  <button type="button" class="sec" onclick="logout()">Sair</button>
+  <p id="passwordError" class="err"></p>
+</div>
+<div id="app" class="layout hidden">
+  <aside class="side">
+    <div class="brand">METTA <b>X</b></div>
+    <div class="who" id="who"></div>
+    <div class="nav" id="nav"></div>
+    <div class="out"><button class="sec" style="width:100%" onclick="logout()">Sair</button></div>
+  </aside>
+  <main class="main">
+    <div class="top"><h1 id="heading">Painel</h1><button class="sec sm" onclick="reload(this)">↻ Atualizar</button></div>
+    <div id="content"></div>
+  </main>
+</div>
+<div id="overlay" class="overlay hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h3 id="mTitle"></h3>
+    <div id="mBody"></div>
+    <p id="mErr" class="err"></p>
+    <div class="ft"><button class="sec" onclick="closeModal()">Cancelar</button><button id="mOk" onclick="modalOk(this)">Confirmar</button></div>
+  </div>
+</div>
+<div id="toast" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* METTA X — frontend (Supabase) */
+const SUPABASE_URL='https://twtwiihkxbszfkjzhvzn.supabase.co';
+const SUPABASE_KEY='sb_publishable_oyONRCXqB4bWnzheBHSkAA_-sPP7cfK';
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+
+let S=null,view='dashboard',MODAL_FN=null;
+const F={leadQ:'',leadSt:'',saleQ:'',saleM:'',recQ:'',recSt:'',recM:'',recSale:'',comQ:'',comSt:'',comM:'',closeM:''};
+const ALL=['administrador','supervisor','consultor','financeiro'];
+const NAV=[
+  ['dashboard','Painel',ALL],
+  ['leads','Leads',['administrador','supervisor','consultor']],
+  ['sales','Vendas',ALL],
+  ['receipts','Recebimentos',ALL],
+  ['commissions','Comissões',['administrador','consultor','financeiro']],
+  ['closing','Fechamento',['administrador','financeiro']],
+  ['admin','Administração',['administrador']]
+];
+const ROLE_LABEL={administrador:'Administrador',supervisor:'Supervisor',consultor:'Consultor',financeiro:'Financeiro'};
+const FEEDBACK_ST=['Sem resposta','Cliente interessado','Em negociação','Retornar depois','Não interessado','Número inválido','Venda realizada'];
+const OPEN_LEAD=['Novo','Em atendimento','Sem resposta','Cliente interessado','Em negociação','Retornar depois'];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qid=s=>String(s??'').replace(/[^A-Za-z0-9_.@-]/g,'');
+const brl=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pctf=n=>n==null||n===''?'—':Number(n).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
+const dt=s=>{if(!s)return '—';const d=new Date(String(s).length===10?s+'T12:00:00':s);return isNaN(d)?esc(s):d.toLocaleDateString('pt-BR')};
+const dtt=s=>{if(!s)return '—';const d=new Date(s);return isNaN(d)?esc(s):d.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})};
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const mlabel=m=>{if(!m)return '—';const [y,mm]=m.split('-');return MESES[Number(mm)-1]+'/'+y.slice(2)};
+const rid=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,14);
+const role=()=>S&&S.user.role;
+const isFinOrAdm=()=>['administrador','financeiro'].includes(role());
+const has=(x,q)=>!q||Object.values(x).some(v=>String(v??'').toLowerCase().includes(q.toLowerCase()));
+const sum=(a,f)=>Math.round(a.reduce((t,x)=>t+(Number(f(x))||0),0)*100)/100;
+function prevMonth(m){let [y,mm]=m.split('-').map(Number);mm--;if(!mm){mm=12;y--}return y+'-'+String(mm).padStart(2,'0')}
+
+/* ---------- comunicação ---------- */
+async function api(fn,p){const {data,error}=await sb.rpc(fn,p===undefined?{}:{p});if(error)throw Error(error.message);return data}
+function toast(msg,type){const t=document.createElement('div');t.className='toast'+(type==='err'?' err':'');t.textContent=msg;$('toast').appendChild(t);setTimeout(()=>t.remove(),type==='err'?7000:4500)}
+function isSessionErr(m){return /JWT|Sessão inválida|Entre novamente|refresh token|not authenticated/i.test(m)}
+function friendly(m){if(/Invalid login credentials/i.test(m))return 'E-mail ou senha incorretos.';if(/User is banned/i.test(m))return 'Usuário inativo. Solicite liberação ao ADM.';if(/Failed to fetch|NetworkError/i.test(m))return 'Sem conexão com o servidor. Verifique a internet e tente de novo.';return m}
+function handleErr(e,target){const m=friendly((e&&e.message)||String(e));if(isSessionErr(m)){logout('Sua sessão expirou. Entre novamente.');return}if(target){target.textContent=m}else toast(m,'err')}
+async function busy(btn,fn,errTarget){if(btn&&btn.disabled)return;const t=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='Aguarde…'}try{await fn()}catch(e){handleErr(e,errTarget)}finally{if(btn){btn.disabled=false;btn.textContent=t}}}
+
+/* ---------- login ---------- */
+function signin(btn){busy(btn,async()=>{$('loginError').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;$('password').value='';await enter()},$('loginError'))}
+function changePassword(btn){busy(btn,async()=>{$('passwordError').textContent='';const p=$('newPassword').value,q=$('confirmPassword').value;if(p.length<12)throw Error('A senha precisa ter pelo menos 12 caracteres.');if(p!==q)throw Error('As senhas não coincidem.');await api('trocar_senha_inicial',{senha:p});$('newPassword').value='';$('confirmPassword').value='';toast('Senha alterada.');await enter()},$('passwordError'))}
+async function enter(){
+  S=await api('boot');
+  $('auth').classList.add('hidden');
+  if(S.mustChangePassword){$('app').classList.add('hidden');$('changePasswordBox').classList.remove('hidden');return}
+  $('changePasswordBox').classList.add('hidden');$('app').classList.remove('hidden');
+  S.user.roleLabel=ROLE_LABEL[S.user.role]||S.user.role;
+  $('who').innerHTML=`<b>${esc(S.user.name)}</b><span class="muted">${esc(S.user.roleLabel)} • ${esc(S.user.department)}</span>`;
+  if(!F.closeM)F.closeM=prevMonth(S.serverMonth);
+  page(view);
+}
+async function logout(msg){try{await sb.auth.signOut()}catch(e){}S=null;closeModal();$('app').classList.add('hidden');$('changePasswordBox').classList.add('hidden');$('auth').classList.remove('hidden');$('loginError').textContent=msg||''}
+async function reload(btn){await busy(btn,async()=>{S=await api('boot');S.user.roleLabel=ROLE_LABEL[S.user.role];page(view)})}
+async function after(msg){toast(msg);S=await api('boot');S.user.roleLabel=ROLE_LABEL[S.user.role];page(view)}
+
+/* ---------- modal ---------- */
+function openModal(title,body,fn,okLabel,danger){$('mTitle').textContent=title;$('mBody').innerHTML=body;$('mErr').textContent='';MODAL_FN=fn;const b=$('mOk');b.textContent=okLabel||'Confirmar';b.className=danger?'danger':'';b.classList.toggle('hidden',!fn);$('overlay').classList.remove('hidden');const f=$('mBody').querySelector('input,select,textarea');if(f)f.focus()}
+function closeModal(){$('overlay').classList.add('hidden');MODAL_FN=null}
+function modalOk(btn){if(!MODAL_FN)return;busy(btn,async()=>{$('mErr').textContent='';await MODAL_FN();closeModal()},$('mErr'))}
+const v=id=>{const e=$(id);return e?e.value:''};
+
+/* ---------- navegação ---------- */
+function page(p){
+  const item=NAV.find(n=>n[0]===p);
+  if(!S||!item||!item[2].includes(role()))p='dashboard';
+  view=p;
+  $('nav').innerHTML=NAV.filter(n=>n[2].includes(role())).map(n=>`<button class="${n[0]===p?'on':''}" onclick="page('${n[0]}')">${n[0]==='leads'&&role()==='consultor'?'Meus leads':n[0]==='commissions'&&role()==='consultor'?'Meus bônus':n[1]}</button>`).join('');
+  $('heading').textContent=({dashboard:'Visão geral',leads:'Leads',sales:'Vendas',receipts:'Recebimentos',commissions:'Comissões',closing:'Fechamento mensal',admin:'Administração'})[p];
+  ({dashboard:renderDash,leads:renderLeads,sales:renderSales,receipts:renderReceipts,commissions:renderCommissions,closing:renderClosing,admin:renderAdmin})[p]();
+}
+const card=(l,val,cls,sub)=>`<div class="card ${cls||''}"><span>${esc(l)}</span><strong title="${esc(val)}">${esc(val)}</strong>${sub?`<small>${esc(sub)}</small>`:''}</div>`;
+const tag=s=>{const m={'Pendente':'a','Confirmado':'g','Rejeitado':'r','Estornado':'r','A liberar':'b','Liberada':'a','Paga':'g','Cancelada':'r','Novo':'b','Em atendimento':'a','Venda realizada':'g','Não interessado':'r','Número inválido':'r','Lançada':'b','Ativo':'g','Inativo':'r','Bônus':'g','Ajuste':'a'};return `<span class="tag ${m[s]||''}">${esc(s||'—')}</span>`};
+const table=(head,rows,empty)=>rows.length?`<div class="tbl"><table><thead><tr>${head.map(h=>`<th class="${h.startsWith('#')?'n':''}">${esc(h.replace(/^#/,''))}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`:`<div class="panel empty">${esc(empty||'Nada encontrado.')}</div>`;
+
+/* ---------- desafio mensal ---------- */
+function tierFor(prod){let t=null;(S.tiers||[]).forEach(x=>{if(prod>=Number(x.challenge))t=x});return t}
+function nextTier(prod){return (S.tiers||[]).find(x=>Number(x.challenge)>prod)||null}
+function production(month){
+  const by={};
+  S.receipts.filter(r=>r.status==='Confirmado'&&r.month===month).forEach(r=>{const k=r.consultantId;by[k]=by[k]||{id:k,nome:r.consultant,prod:0,qtd:0};by[k].prod+=Number(r.amount);by[k].qtd++});
+  return Object.values(by).map(o=>{const t=tierFor(o.prod);return {...o,prod:Math.round(o.prod*100)/100,tier:t,bonus:t?Math.round(o.prod*Number(t.pct))/100:0,next:nextTier(o.prod)}}).sort((a,b)=>b.prod-a.prod);
+}
+function myChallenge(){
+  const m=S.openMonth;const p=production(m).find(x=>x.id===S.user.id)||{prod:0,tier:null,bonus:0,next:nextTier(0)};
+  const max=Number((S.tiers[S.tiers.length-1]||{}).challenge||1);
+  const falta=p.next?Number(p.next.challenge)-p.prod:0;
+  return `<div class="panel"><div class="row"><div><h3 style="margin:0">Desafio de ${mlabel(m)}</h3><span class="muted">Produção = pagamentos confirmados pelo financeiro neste mês</span></div>
+  <div style="text-align:right"><span class="muted">Bônus previsto</span><div class="big">${brl(p.bonus)}</div></div></div>
+  <div style="margin:14px 0 6px;display:flex;justify-content:space-between;font-size:14px"><span>Produção: <b>${brl(p.prod)}</b>${p.tier?` • faixa <b style="color:var(--green)">${pctf(p.tier.pct)}</b>`:''}</span><span class="muted">${p.next?`Faltam <b style="color:var(--amber)">${brl(falta)}</b> para ${pctf(p.next.pct)}`:'Faixa máxima atingida'}</span></div>
+  <div class="prog"><i style="width:${Math.min(100,p.prod/max*100)}%"></i></div>
+  <div class="tiers">${S.tiers.map(t=>{const hit=p.tier&&Number(t.challenge)<=p.prod;const nx=p.next&&t.challenge===p.next.challenge;return `<div class="tier ${hit?'hit':''} ${nx?'next':''}"><small>${brl(t.challenge)}</small><b>${pctf(t.pct)}</b><small>${brl(Number(t.challenge)*Number(t.pct)/100)}+</small></div>`}).join('')}</div>
+  <p class="muted" style="font-size:13px;margin-bottom:0">Abaixo de ${brl((S.tiers[0]||{}).challenge)} não há bônus. Atingida a faixa, o % vale sobre toda a produção do mês. O valor é fechado pelo financeiro no fim do mês.</p></div>`;
+}
+function rankingChallenge(showBonus){
+  const m=S.openMonth;const rows=production(m);
+  return `<div class="sec-t">Desafio de ${mlabel(m)} — produção confirmada</div>`+table(['Consultor','#Pagamentos','#Produção','Faixa','#Falta p/ próxima'].concat(showBonus?['#Bônus previsto']:[]),rows.map(x=>`<tr><td>${esc(x.nome)}</td><td class="n">${x.qtd}</td><td class="n">${brl(x.prod)}</td><td>${x.tier?tag(pctf(x.tier.pct)).replace('class="tag ','class="tag g '):'<span class="muted">abaixo de '+brl(S.tiers[0].challenge)+'</span>'}</td><td class="n">${x.next?brl(Number(x.next.challenge)-x.prod):'—'}</td>${showBonus?`<td class="n"><b>${brl(x.bonus)}</b></td>`:''}</tr>`),'Nenhum pagamento confirmado neste mês ainda.');
+}
+
+/* ---------- painel ---------- */
+function chart(mensal){
+  const max=Math.max(1,...mensal.map(m=>Math.max(m.vendido,m.recebido)));
+  return `<div class="legend"><span><i style="background:var(--green)"></i>Contratos fechados</span><span><i style="background:#3f4a45"></i>Recebido (confirmado)</span></div>
+  <div class="chart">${mensal.map(m=>`<div class="col"><div class="bars"><div class="bar" style="height:${m.vendido/max*100}%" title="Contratos ${brl(m.vendido)}"></div><div class="bar b2" style="height:${m.recebido/max*100}%" title="Recebido ${brl(m.recebido)}"></div></div><div class="lb">${mlabel(m.mes)}</div></div>`).join('')}</div>`;
+}
+function monthly(){const out=[];let m=S.serverMonth;for(let i=0;i<6;i++){out.unshift(m);m=prevMonth(m)}return out.map(mm=>({mes:mm,vendido:sum(S.sales.filter(x=>x.month===mm),x=>x.amount),recebido:sum(S.receipts.filter(x=>x.status==='Confirmado'&&x.month===mm),x=>x.amount)}))}
+function renderDash(){
+  const r=role(),L=S.leads,Sa=S.sales,R=S.receipts,C=S.commissions;
+  const vendasLead=L.filter(x=>x.status==='Venda realizada').length,conv=L.length?Math.round(vendasLead/L.length*1000)/10:0;
+  const recBy=st=>R.filter(x=>x.status===st),comBy=st=>C.filter(x=>x.status===st);
+  const valor=sum(Sa,x=>x.amount),receb=sum(Sa,x=>x.received),saldo=sum(Sa,x=>x.saldo);
+  let h='';
+  if(r==='consultor'){
+    h+=myChallenge();
+    h+=`<div class="sec-t">Meu atendimento</div><div class="cards">${card('Meus leads',L.length)}${card('Aguardando feedback',L.filter(x=>['Novo','Em atendimento'].includes(x.status)).length,'a')}${card('Retornos agendados',L.filter(x=>x.returnAt&&OPEN_LEAD.includes(x.status)).length)}${card('Minhas vendas',Sa.length)}${card('Conversão',pctf(conv),'g')}</div>
+    <div class="sec-t">Meus contratos e bônus</div><div class="cards">${card('Valor em contratos',brl(valor))}${card('Já recebido',brl(receb),'g')}${card('Pagamentos pendentes',brl(sum(recBy('Pendente'),x=>x.amount)),'a',recBy('Pendente').length+' aguardando o financeiro')}${card('Bônus liberado',brl(sum(comBy('Liberada'),x=>x.value)),'a')}${card('Bônus pago',brl(sum(comBy('Paga'),x=>x.value)),'g')}</div>`;
+  }else if(r==='financeiro'){
+    if(recBy('Pendente').length)h+=`<div class="panel" style="border-color:var(--amber)"><b>${recBy('Pendente').length} pagamento(s) aguardando conferência.</b> <button class="sm" onclick="F.recSt='Pendente';page('receipts')">Conferir agora</button></div>`;
+    h+=`<div class="sec-t">Recebimentos</div><div class="cards">${card('Pendentes de conferência',brl(sum(recBy('Pendente'),x=>x.amount)),'a',recBy('Pendente').length+' lançamento(s)')}${card('Confirmados em '+mlabel(S.openMonth),brl(sum(R.filter(x=>x.status==='Confirmado'&&x.month===S.openMonth),x=>x.amount)),'g')}${card('Rejeitados',brl(sum(recBy('Rejeitado'),x=>x.amount)),'r',recBy('Rejeitado').length+' lançamento(s)')}${card('Saldo a receber',brl(saldo))}</div>
+    <div class="sec-t">Bônus</div><div class="cards">${card('Previsto '+mlabel(S.openMonth),brl(sum(production(S.openMonth),x=>x.bonus)),'b')}${card('A pagar (liberado)',brl(sum(comBy('Liberada'),x=>x.value)),'a')}${card('Ajustes a liberar',brl(sum(comBy('A liberar'),x=>x.value)),'r')}${card('Pago',brl(sum(comBy('Paga'),x=>x.value)),'g')}</div>`;
+    h+=rankingChallenge(true);
+  }else{
+    const adm=r==='administrador';
+    h+=`<div class="sec-t">Leads${adm?'':' da equipe'}</div><div class="cards">${card('Total de leads',L.length)}${card('Em atendimento',L.filter(x=>x.status==='Em atendimento').length,'a')}${card('Sem atendimento',L.filter(x=>x.status==='Novo').length,L.some(x=>x.status==='Novo')?'r':'')}${card('Retornos agendados',L.filter(x=>x.returnAt&&OPEN_LEAD.includes(x.status)).length)}${card('Conversão',pctf(conv),'g')}</div>
+    <div class="sec-t">Contratos e receita</div><div class="cards">${card('Vendas',Sa.length)}${card('Valor em contratos',brl(valor))}${card('Recebido',brl(receb),'g')}${card('Saldo a receber',brl(saldo),'a')}${card('Pagamentos pendentes',brl(sum(recBy('Pendente'),x=>x.amount)),'a',recBy('Pendente').length+' lançamento(s)')}</div>`;
+    if(adm)h+=`<div class="sec-t">Bônus</div><div class="cards">${card('Previsto '+mlabel(S.openMonth),brl(sum(production(S.openMonth),x=>x.bonus)),'b')}${card('Liberado (a pagar)',brl(sum(comBy('Liberada'),x=>x.value)),'a')}${card('Pago',brl(sum(comBy('Paga'),x=>x.value)),'g')}</div>`;
+    h+=rankingChallenge(adm);
+    const pc={};
+    L.forEach(x=>{const k=x.ownerId||'-';pc[k]=pc[k]||{nome:x.consultant||'Sem consultor',leads:0,vl:0,vendas:0,valor:0,receb:0};pc[k].leads++;if(x.status==='Venda realizada')pc[k].vl++});
+    Sa.forEach(x=>{const k=x.consultantId;pc[k]=pc[k]||{nome:x.consultant,leads:0,vl:0,vendas:0,valor:0,receb:0};pc[k].vendas++;pc[k].valor+=Number(x.amount);pc[k].receb+=Number(x.received)});
+    h+=`<div class="sec-t">Resultado por consultor</div>`+table(['Consultor','#Leads','#Conversão','#Vendas','#Contratos','#Recebido'],Object.values(pc).sort((a,b)=>b.valor-a.valor).map(x=>`<tr><td>${esc(x.nome)}</td><td class="n">${x.leads}</td><td class="n">${pctf(x.leads?Math.round(x.vl/x.leads*1000)/10:0)}</td><td class="n">${x.vendas}</td><td class="n">${brl(x.valor)}</td><td class="n">${brl(x.receb)}</td></tr>`),'Sem dados ainda.');
+    if(adm){const pd={};Sa.forEach(x=>{const k=x.dep||'—';pd[k]=pd[k]||{v:0,val:0,r:0};pd[k].v++;pd[k].val+=Number(x.amount);pd[k].r+=Number(x.received)});
+      h+=`<div class="sec-t">Resultado por departamento</div>`+table(['Departamento','#Vendas','#Contratos','#Recebido'],Object.keys(pd).map(k=>`<tr><td>${esc(k)}</td><td class="n">${pd[k].v}</td><td class="n">${brl(pd[k].val)}</td><td class="n">${brl(pd[k].r)}</td></tr>`),'Sem dados ainda.');}
+  }
+  h+=`<div class="sec-t">Evolução mensal</div><div class="panel">${chart(monthly())}</div>`;
+  $('content').innerHTML=h;
+}
+
+/* ---------- leads ---------- */
+function renderLeads(){
+  const r=role(),sts=[...new Set(S.leads.map(x=>x.status))].sort();
+  const list=S.leads.filter(x=>(!F.leadSt||x.status===F.leadSt)&&has(x,F.leadQ));
+  let h=`<div class="filters"><div><label for="fLead">Buscar</label><input id="fLead" value="${esc(F.leadQ)}" placeholder="Cliente, telefone, banco, consultor…" onchange="F.leadQ=this.value;renderLeads()"></div><div><label for="fLeadSt">Status</label><select id="fLeadSt" onchange="F.leadSt=this.value;renderLeads()"><option value="">Todos</option>${sts.map(s=>`<option ${s===F.leadSt?'selected':''}>${esc(s)}</option>`).join('')}</select></div></div><p class="muted">${list.length} lead(s)</p>`;
+  h+=list.map(x=>{const id=qid(x.id),canAct=r==='administrador'||x.ownerId===S.user.id;
+    return `<div class="lead"><div class="hd"><div><b>${esc(x.name)}</b> <small class="muted">${esc(x.id)}</small></div>${tag(x.status)}</div>
+    <div class="muted" style="margin-top:6px">${esc(x.phone||'—')} • ${esc(x.bank||'banco não informado')} • ${esc(x.product||'—')} • ${esc(x.origin||'—')}${r!=='consultor'?` • <b style="color:var(--txt)">${esc(x.consultant||'sem consultor')}</b>`:''}</div>
+    ${x.returnAt||x.nextAction?`<div style="margin-top:6px">⏰ ${x.returnAt?'Retornar em <b>'+dtt(x.returnAt)+'</b>':''}${x.returnAt&&x.nextAction?' — ':''}${esc(x.nextAction||'')}</div>`:''}${x.notes?`<div class="muted" style="margin-top:4px">${esc(x.notes)}</div>`:''}
+    <div class="bt">${canAct&&x.status==='Novo'?`<button class="sm" onclick="activate(this,'${id}')">Ativar lead</button>`:''}${canAct&&OPEN_LEAD.includes(x.status)?`<button class="sm" onclick="feedbackForm('${id}')">Registrar feedback</button>`:''}${canAct&&x.status==='Venda realizada'?`<button class="sm" onclick="saleForm('${id}')">Cadastrar venda</button>`:''}<button class="sm sec" onclick="leadHistory('${id}')">Histórico</button></div></div>`}).join('')||'<div class="panel empty">Nenhum lead encontrado.</div>';
+  $('content').innerHTML=h;
+}
+function activate(btn,id){busy(btn,async()=>{await api('ativar_lead',{id});await after('Lead ativado')})}
+function feedbackForm(id){
+  const x=S.leads.find(l=>l.id===id);const req=rid();
+  openModal('Feedback — '+(x?x.name:id),`<label for="fbSt">Resultado do contato</label><select id="fbSt">${FEEDBACK_ST.map(s=>`<option>${s}</option>`).join('')}</select><label for="fbNote">Observação (obrigatória)</label><textarea id="fbNote"></textarea><label for="fbWhen">Retornar em</label><input id="fbWhen" type="datetime-local"><label for="fbNext">Próxima ação</label><input id="fbNext" placeholder="Ex.: enviar cálculo da revisão, pedir extrato do banco">`,
+  async()=>{const w=v('fbWhen');await api('registrar_feedback',{id,status:v('fbSt'),obs:v('fbNote'),proxima_acao:v('fbNext'),retorno_em:w?new Date(w).toISOString():'',request_id:req});await after('Feedback registrado')},'Salvar feedback');
+}
+function saleForm(id){
+  const x=S.leads.find(l=>l.id===id);const req=rid();
+  const dep=role()==='administrador'?`<label for="sDep">Departamento</label><select id="sDep">${S.departments.map(d=>`<option>${esc(d)}</option>`).join('')}</select>`:'';
+  openModal('Cadastrar venda — '+(x?x.name:id),`<div class="kv"><span>Lead</span><b>${esc(id)}</b><span>Consultor</span><b>${esc(x?x.consultant:'')}</b><span>Banco</span><b>${esc(x&&x.bank||'—')}</b></div><label for="sAmt">Valor do contrato R$</label><input id="sAmt" type="number" min="0.01" step="0.01">${dep}<label for="sNote">Observação</label><textarea id="sNote" placeholder="Ex.: honorários em 4x, 1ª parcela dia 10"></textarea><p class="muted" style="font-size:13px">Cada pagamento do cliente é lançado depois em Recebimentos e conta para o desafio do mês em que o financeiro confirmar.</p>`,
+  async()=>{const r=await api('cadastrar_venda',{lead_id:id,valor:v('sAmt'),departamento:v('sDep'),obs:v('sNote'),request_id:req});view='sales';await after('Venda '+r.id+' cadastrada')},'Cadastrar venda');
+}
+async function leadHistory(id){
+  openModal('Histórico do lead','<p class="muted">Carregando…</p>',null);
+  try{const t=await api('lead_timeline',{id});const l=t.lead;
+    $('mBody').innerHTML=`<div class="kv"><span>Cliente</span><b>${esc(l.name)}</b><span>Telefone</span><b>${esc(l.phone)}</b><span>Banco</span><b>${esc(l.bank||'—')}</b><span>Status</span><b>${esc(l.status)}</b><span>Consultor</span><b>${esc(l.consultant)}</b><span>Entrada</span><b>${dt(l.date)}</b>${t.sales.length?`<span>Vendas</span><b>${t.sales.map(s=>esc(s.id)+' ('+brl(s.amount)+')').join(', ')}</b>`:''}</div><div class="tl">${t.events.map(e=>`<div class="ev"><b>${esc(e.status)}</b> <small class="muted">${dtt(e.date)} • ${esc(e.who)}</small><div>${esc(e.note)}</div>${e.next||e.returnAt?`<small class="muted">⏰ ${e.returnAt?dtt(e.returnAt)+' ':''}${esc(e.next||'')}</small>`:''}</div>`).join('')||'<p class="muted">Nenhum feedback registrado.</p>'}</div>`;
+  }catch(e){handleErr(e,$('mErr'))}
+}
+
+/* ---------- vendas ---------- */
+function renderSales(){
+  const r=role();
+  const list=S.sales.filter(x=>(!F.saleM||x.month===F.saleM)&&has(x,F.saleQ));
+  let h=`<div class="filters"><div><label for="fSale">Buscar</label><input id="fSale" value="${esc(F.saleQ)}" placeholder="Cliente, consultor, ID…" onchange="F.saleQ=this.value;renderSales()"></div><div><label for="fSaleM">Mês da venda</label><input id="fSaleM" type="month" value="${esc(F.saleM)}" onchange="F.saleM=this.value;renderSales()"></div></div>
+  <div class="cards" style="margin-top:12px">${card('Vendas',list.length)}${card('Valor em contratos',brl(sum(list,x=>x.amount)))}${card('Recebido',brl(sum(list,x=>x.received)),'g')}${card('Saldo',brl(sum(list,x=>x.saldo)),'a')}</div>`;
+  h+=table(['ID','Data','Cliente','Consultor','#Contrato','#Recebido','#Saldo','Etapa',''],list.map(x=>{const id=qid(x.id);const canRec=x.saldo-x.pending>0.004&&r!=='supervisor';
+    return `<tr><td>${esc(x.id)}</td><td>${dt(x.date)}</td><td>${esc(x.client)}</td><td>${esc(x.consultant)}<br><small class="muted">${esc(x.dep)}</small></td><td class="n">${brl(x.amount)}</td><td class="n">${brl(x.received)}${Number(x.pending)?`<br><small style="color:var(--amber)">+${brl(x.pending)} pend.</small>`:''}</td><td class="n">${brl(x.saldo)}</td><td>${tag(x.saldo<=0?'Quitado':x.stage)}</td>
+    <td class="act">${canRec?`<button class="sm" onclick="receiptForm('${id}')">+ Pagamento</button>`:''}<button class="sm sec" onclick="F.recSale='${id}';F.recSt='';F.recM='';page('receipts')">Ver pagamentos</button></td></tr>`}),'Nenhuma venda encontrada.');
+  $('content').innerHTML=h;
+}
+function receiptForm(saleId){
+  const s=S.sales.find(x=>x.id===saleId);if(!s)return;const req=rid();const disp=Math.max(0,s.saldo-s.pending);
+  openModal('Registrar pagamento do cliente',`<div class="kv"><span>Venda</span><b>${esc(s.id)}</b><span>Cliente</span><b>${esc(s.client)}</b><span>Contrato</span><b>${brl(s.amount)}</b><span>Já confirmado</span><b>${brl(s.received)}</b><span>Aguardando conferência</span><b>${brl(s.pending)}</b><span>Disponível</span><b style="color:var(--green)">${brl(disp)}</b></div><label for="rAmt">Valor pago R$</label><input id="rAmt" type="number" min="0.01" step="0.01" max="${disp.toFixed(2)}"><label for="rDate">Data do pagamento</label><input id="rDate" type="date" value="${S.today}" max="${S.today}"><label class="chk"><input id="rDup" type="checkbox"> É outro pagamento com mesmo valor e data</label><p class="muted" style="font-size:13px">Fica <b>Pendente</b> até o financeiro conferir o crédito. Só conta para o desafio depois de confirmado.</p>`,
+  async()=>{const r=await api('registrar_recebimento',{venda_id:saleId,valor:v('rAmt'),data_pagamento:v('rDate'),permitir_duplicado:$('rDup').checked,request_id:req});await after('Pagamento '+r.id+' registrado — aguardando conferência')},'Registrar');
+}
+
+/* ---------- recebimentos ---------- */
+function renderReceipts(){
+  const fin=isFinOrAdm();
+  const list=S.receipts.filter(x=>(!F.recSt||x.status===F.recSt)&&(!F.recM||x.payMonth===F.recM)&&(!F.recSale||x.saleId===F.recSale)&&has(x,F.recQ));
+  const sumSt=st=>sum(list.filter(x=>x.status===st),x=>x.amount);
+  let h=`<div class="filters"><div><label for="fRec">Buscar</label><input id="fRec" value="${esc(F.recQ)}" placeholder="Cliente, consultor, ID…" onchange="F.recQ=this.value;renderReceipts()"></div><div><label for="fRecSt">Status</label><select id="fRecSt" onchange="F.recSt=this.value;renderReceipts()"><option value="">Todos</option>${['Pendente','Confirmado','Rejeitado','Estornado'].map(s=>`<option ${s===F.recSt?'selected':''}>${s}</option>`).join('')}</select></div><div><label for="fRecM">Mês do pagamento</label><input id="fRecM" type="month" value="${esc(F.recM)}" onchange="F.recM=this.value;renderReceipts()"></div></div>
+  ${F.recSale?`<p>Filtrando a venda <b>${esc(F.recSale)}</b> <button class="sm sec" onclick="F.recSale='';renderReceipts()">Limpar</button></p>`:''}
+  <div class="cards" style="margin-top:12px">${card('Pendentes',brl(sumSt('Pendente')),'a')}${card('Confirmados',brl(sumSt('Confirmado')),'g')}${card('Rejeitados',brl(sumSt('Rejeitado')),'r')}${card('Estornados',brl(sumSt('Estornado')),'r')}</div>`;
+  h+=table(['ID','Venda','Cliente','Consultor','#Valor','Pagamento','Status','Desafio'].concat(fin?['']:[]),list.map(x=>{const id=qid(x.id);
+    return `<tr><td>${esc(x.id)}<br><small class="muted">por ${esc(x.createdBy)}</small></td><td>${esc(x.saleId)}</td><td>${esc(x.client)}</td><td>${esc(x.consultant)}</td><td class="n">${brl(x.amount)}</td><td>${dt(x.payDate)}</td><td>${tag(x.status)}${x.confirmedAt?`<br><small class="muted">${dtt(x.confirmedAt)} • ${esc(x.confirmedBy)}</small>`:''}${x.reason?`<br><small class="muted">${esc(x.reason)}</small>`:''}</td><td>${x.month?mlabel(x.month):'—'}</td>
+    ${fin?`<td class="act">${x.status==='Pendente'?`<button class="sm" onclick="confirmForm('${id}')">Confirmar</button><button class="sm danger" onclick="rejectForm('${id}')">Rejeitar</button>`:''}${x.status==='Confirmado'?`<button class="sm sec" onclick="reverseForm('${id}')">Estornar</button>`:''}</td>`:''}</tr>`}),'Nenhum pagamento encontrado.');
+  $('content').innerHTML=h;
+}
+function recInfo(x){return `<div class="kv"><span>Pagamento</span><b>${esc(x.id)}</b><span>Venda</span><b>${esc(x.saleId)}</b><span>Cliente</span><b>${esc(x.client)}</b><span>Consultor</span><b>${esc(x.consultant)}</b><span>Valor</span><b>${brl(x.amount)}</b><span>Data</span><b>${dt(x.payDate)}</b><span>Registrado por</span><b>${esc(x.createdBy)}</b></div>`}
+function confirmForm(id){
+  const x=S.receipts.find(r=>r.id===id);if(!x)return;const req=rid();
+  const atual=(production(S.openMonth).find(p=>p.id===x.consultantId)||{prod:0}).prod,novo=atual+Number(x.amount),t=tierFor(novo);
+  openModal('Confirmar pagamento',recInfo(x)+`<div class="kv"><span>Entra no desafio de</span><b>${mlabel(S.openMonth)}</b><span>Produção do consultor</span><b>${brl(atual)} → ${brl(novo)}</b><span>Faixa prevista</span><b style="color:var(--green)">${t?pctf(t.pct)+' • bônus '+brl(novo*Number(t.pct)/100):'abaixo do 1º desafio'}</b></div><p class="muted" style="font-size:13px">Confirme só depois de conferir o crédito na conta.</p>`,
+  async()=>{const r=await api('confirmar_recebimento',{id,request_id:req});await after('Pagamento confirmado — desafio '+mlabel(r.month)+': produção '+brl(r.production))},'Confirmar pagamento');
+}
+function rejectForm(id){
+  const x=S.receipts.find(r=>r.id===id);if(!x)return;
+  openModal('Rejeitar pagamento',recInfo(x)+`<label for="rjR">Motivo (obrigatório)</label><textarea id="rjR"></textarea>`,
+  async()=>{await api('rejeitar_recebimento',{id,motivo:v('rjR')});await after('Pagamento rejeitado')},'Rejeitar',true);
+}
+function reverseForm(id){
+  const x=S.receipts.find(r=>r.id===id);if(!x)return;
+  const fechado=(S.closedMonths||[]).includes(x.month);
+  openModal('Estornar pagamento confirmado',recInfo(x)+`<p style="color:var(--amber);font-size:13px">${fechado?'O mês '+mlabel(x.month)+' já foi fechado: o sistema recalcula o bônus daquele mês e lança a diferença como <b>ajuste</b> no próximo fechamento.':'O mês '+mlabel(x.month)+' ainda está aberto: o valor simplesmente sai da produção do consultor.'}</p><label for="evR">Motivo do estorno (obrigatório)</label><textarea id="evR"></textarea>`,
+  async()=>{const r=await api('estornar_recebimento',{id,motivo:v('evR')});await after('Estorno registrado'+(r.adjustment?' — ajuste '+r.adjustment+' de '+brl(r.delta):''))},'Estornar',true);
+}
+
+/* ---------- comissões ---------- */
+function renderCommissions(){
+  const fin=isFinOrAdm();
+  const list=S.commissions.filter(x=>(!F.comSt||x.status===F.comSt)&&(!F.comM||x.month===F.comM)&&has(x,F.comQ));
+  const sumSt=st=>sum(list.filter(x=>x.status===st),x=>x.value);
+  let h='';
+  if(role()==='consultor')h+=myChallenge();
+  h+=`<div class="filters">${fin?`<div><label for="fCom">Buscar</label><input id="fCom" value="${esc(F.comQ)}" placeholder="Consultor, ID…" onchange="F.comQ=this.value;renderCommissions()"></div>`:''}<div><label for="fComSt">Status</label><select id="fComSt" onchange="F.comSt=this.value;renderCommissions()"><option value="">Todos</option>${['A liberar','Liberada','Paga','Cancelada'].map(s=>`<option ${s===F.comSt?'selected':''}>${s}</option>`).join('')}</select></div><div><label for="fComM">Competência</label><input id="fComM" type="month" value="${esc(F.comM)}" onchange="F.comM=this.value;renderCommissions()"></div></div>
+  <div class="cards" style="margin-top:12px">${card('Ajustes a liberar',brl(sumSt('A liberar')),'b')}${card('Liberado (a pagar)',brl(sumSt('Liberada')),'a')}${card('Pago',brl(sumSt('Paga')),'g')}</div>`;
+  if(fin)h+=`<div class="sumbar"><button id="btnPay" onclick="payForm()" disabled>Registrar pagamento</button><span class="muted" id="paySel">Marque os bônus liberados que foram pagos.</span></div>`;
+  h+=table((fin?['']:[]).concat(['ID','Consultor','Competência','Tipo','#Produção','Faixa','#Valor','Status','Datas']),list.map(x=>`<tr>${fin?`<td>${x.status==='Liberada'?`<input type="checkbox" class="pc" value="${esc(x.id)}" data-v="${x.value}" onchange="paySel()" style="width:auto;margin:0" aria-label="Selecionar ${esc(x.id)}">`:''}</td>`:''}<td>${esc(x.id)}</td><td>${esc(x.consultant)}</td><td>${mlabel(x.month)}${x.origin?`<br><small class="muted">ref. ${mlabel(x.origin)}</small>`:''}</td><td>${tag(x.type)}</td><td class="n">${brl(x.production)}</td><td>${x.challenge?brl(x.challenge)+' • '+pctf(x.pct):'—'}</td><td class="n"><b style="color:${Number(x.value)<0?'var(--red)':'inherit'}">${brl(x.value)}</b></td><td>${tag(x.status)}</td><td><small class="muted">${x.releasedAt?'Lib. '+dt(x.releasedAt):''}${x.paidAt?'<br>Pago '+dt(x.paidAt):''}</small>${x.note?`<br><small class="muted">${esc(x.note)}</small>`:''}</td></tr>`),'Nenhum bônus fechado ainda. O bônus é gerado no fechamento do mês.');
+  $('content').innerHTML=h;
+}
+function paySel(){const c=[...document.querySelectorAll('.pc:checked')];const t=c.reduce((s,e)=>s+Number(e.dataset.v),0);$('btnPay').disabled=!c.length;$('paySel').textContent=c.length?`${c.length} selecionado(s) • ${brl(t)}`:'Marque os bônus liberados que foram pagos.'}
+function payForm(){
+  const ids=[...document.querySelectorAll('.pc:checked')].map(e=>e.value);if(!ids.length)return;const req=rid();
+  const sel=S.commissions.filter(x=>ids.includes(x.id));const by={};sel.forEach(x=>by[x.consultant]=(by[x.consultant]||0)+Number(x.value));
+  openModal('Registrar pagamento de bônus',`<div class="kv">${Object.keys(by).map(k=>`<span>${esc(k)}</span><b>${brl(by[k])}</b>`).join('')}<span>Total</span><b style="color:var(--green)">${brl(sum(sel,x=>x.value))}</b></div><p class="muted" style="font-size:13px">Confirme só depois de fazer a transferência aos consultores.</p>`,
+  async()=>{const r=await api('pagar_comissoes',{ids,request_id:req});await after(r.qtd+' lançamento(s) marcados como pagos — '+brl(r.total))},'Confirmar pagamento');
+}
+
+/* ---------- fechamento ---------- */
+function renderClosing(){
+  const m=F.closeM;const closed=(S.closedMonths||[]).includes(m);
+  const prev=production(m);const ajustes=S.commissions.filter(x=>x.type==='Ajuste'&&x.status==='A liberar'&&x.month<=m);
+  const total=sum(prev,x=>x.bonus)+sum(ajustes,x=>x.value);
+  let h=`<div class="grid2"><div class="panel"><h3>Executar fechamento</h3><label for="fClose">Mês de competência</label><input id="fClose" type="month" value="${esc(m)}" max="${esc(S.serverMonth)}" onchange="F.closeM=this.value;renderClosing()">
+  ${closed?`<p>${tag('Mês já fechado').replace('class="tag ','class="tag g ')}</p>`:`<div class="kv"><span>Consultores com bônus</span><b>${prev.filter(x=>x.bonus>0).length}</b><span>Ajustes de estorno</span><b>${ajustes.length} (${brl(sum(ajustes,x=>x.value))})</b><span>Total a liberar</span><b style="color:var(--green)">${brl(total)}</b></div><button onclick="closeForm()">Fechar ${mlabel(m)}</button>`}
+  <p class="muted" style="font-size:13px">O fechamento soma os pagamentos confirmados no mês de cada consultor, aplica a faixa do desafio sobre o total e gera o bônus como <b>Liberado</b>. Liberar não é pagar: o pagamento é registrado depois, em Comissões. O mês corrente só fecha no último dia. Pagamentos confirmados depois do fechamento entram no mês seguinte.</p></div>
+  <div class="panel"><h3>Prévia — ${mlabel(m)}</h3>${prev.length?prev.map(x=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)"><span>${esc(x.nome)} <small class="muted">${brl(x.prod)} ${x.tier?'• '+pctf(x.tier.pct):'• abaixo do desafio'}</small></span><b>${brl(x.bonus)}</b></div>`).join(''):'<p class="muted">Nenhum pagamento confirmado com competência neste mês.</p>'}</div></div>`;
+  h+=`<div class="sec-t">Tabela do desafio</div><div class="panel"><div class="tiers" style="margin-top:0">${S.tiers.map(t=>`<div class="tier"><small>Desafio ${brl(t.challenge)}</small><b>${pctf(t.pct)}</b><small>mín. ${brl(Number(t.challenge)*Number(t.pct)/100)}</small></div>`).join('')}</div></div>`;
+  h+=`<div class="sec-t">Fechamentos realizados</div>`+table(['Competência','Data','Executado por','#Lançamentos','#Total'],S.closings.map(x=>`<tr><td>${mlabel(x.month)}</td><td>${dtt(x.date)}</td><td>${esc(x.by)}</td><td class="n">${x.qtd}</td><td class="n">${brl(x.total)}</td></tr>`),'Nenhum fechamento realizado ainda.');
+  $('content').innerHTML=h;
+}
+function closeForm(){
+  const m=F.closeM;
+  openModal('Fechar '+mlabel(m),`<p>Esta ação gera e libera os bônus de <b>${mlabel(m)}</b> e <b>não pode ser desfeita</b>.</p><label for="clN">Observação (opcional)</label><input id="clN">`,
+  async()=>{const r=await api('fechar_mes',{competencia:m,obs:v('clN')});await after('Fechamento '+mlabel(r.month)+': '+r.qtd+' lançamento(s) — '+brl(r.total))},'Executar fechamento',true);
+}
+
+/* ---------- administração ---------- */
+function renderAdmin(){
+  const deps=S.departments.map(d=>`<option>${esc(d)}</option>`).join('');
+  let h=`<div class="grid2"><div class="panel"><h3>Novo usuário</h3><label for="uname">Nome</label><input id="uname"><label for="uemail">E-mail (login)</label><input id="uemail" type="email"><label for="upass">Senha inicial (mín. 12 caracteres)</label><input id="upass" type="text" autocomplete="off"><label for="urole">Perfil</label><select id="urole"><option value="consultor">Consultor</option><option value="supervisor">Supervisor</option><option value="financeiro">Financeiro</option><option value="administrador">Administrador</option></select><label for="udep">Departamento</label><input id="udep" list="depList" value="Comercial"><datalist id="depList">${deps}</datalist><p class="muted" style="font-size:13px">No primeiro acesso a pessoa é obrigada a trocar a senha.</p><button onclick="newUser(this)">Criar usuário</button></div>
+  <div class="panel"><h3>Distribuir lead</h3><label for="lname">Cliente</label><input id="lname"><label for="lphone">Telefone</label><input id="lphone"><label for="lbank">Banco do contrato</label><input id="lbank" placeholder="Ex.: Itaú, Bradesco, Santander"><label for="lproduct">Produto</label><input id="lproduct" placeholder="Ex.: revisão de juros do financiamento"><label for="lorigin">Origem</label><input id="lorigin" placeholder="Ex.: Meta Ads, indicação"><label for="ldep">Departamento</label><select id="ldep" onchange="fillAssign()">${deps}</select><label for="lassign">Consultor</label><select id="lassign"></select><label for="lnotes">Observação</label><input id="lnotes"><label class="chk"><input id="ldup" type="checkbox"> Permitir telefone duplicado (outra operação do mesmo cliente)</label><button onclick="newLead(this)">Distribuir lead</button></div></div>`;
+  h+=`<div class="sec-t">Usuários</div>`+table(['Nome','E-mail','Perfil','Departamento','Situação','Senha',''],S.users.map((u,i)=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(ROLE_LABEL[u.role]||u.role)}</td><td>${esc(u.department)}</td><td>${tag(u.active?'Ativo':'Inativo')}</td><td>${u.mustChange?'<span class="tag a">troca pendente</span>':'<span class="muted">ok</span>'}</td><td class="act"><button class="sm sec" onclick="userForm(${i})">Editar</button></td></tr>`),'Nenhum usuário.');
+  h+=`<div class="sec-t">Auditoria (últimas ações)</div>`+table(['Quando','Usuário','Ação','Ref.','Detalhe'],(S.audit||[]).slice(0,100).map(a=>`<tr><td>${dtt(a.date)}</td><td>${esc(a.user)}</td><td>${esc(a.action)}</td><td>${esc(a.ref)}</td><td><small>${esc(a.detail)}</small></td></tr>`),'Nenhuma ação registrada.');
+  $('content').innerHTML=h;fillAssign();
+}
+function fillAssign(){const d=v('ldep');$('lassign').innerHTML='<option value="">Automático (rodízio)</option>'+S.users.filter(u=>u.role==='consultor'&&u.active&&u.department===d).map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}
+function newUser(btn){const req=rid();busy(btn,async()=>{const r=await api('adm_criar_usuario',{nome:v('uname'),email:v('uemail'),senha:v('upass'),perfil:v('urole'),departamento:v('udep'),request_id:req});['uname','uemail','upass'].forEach(i=>$(i).value='');await after('Usuário criado: '+r.email)})}
+function newLead(btn){const req=rid();busy(btn,async()=>{const r=await api('adm_add_lead',{nome:v('lname'),telefone:v('lphone'),banco:v('lbank'),produto:v('lproduct'),origem:v('lorigin'),departamento:v('ldep'),consultor_id:v('lassign'),obs:v('lnotes'),permitir_duplicado:$('ldup').checked,request_id:req});await after('Lead '+r.id+' distribuído para '+r.assignedTo)})}
+function userForm(i){
+  const u=S.users[i];if(!u)return;const self=u.id===S.user.id;
+  openModal('Editar '+u.name,`<div class="kv"><span>E-mail</span><b>${esc(u.email)}</b><span>Perfil</span><b>${esc(ROLE_LABEL[u.role])}</b></div><label for="eAct">Situação</label><select id="eAct" ${self?'disabled':''}><option value="true" ${u.active?'selected':''}>Ativo</option><option value="false" ${!u.active?'selected':''}>Inativo (bloqueia o login)</option></select><label for="eDep">Departamento</label><input id="eDep" value="${esc(u.department)}">${self?'':`<label for="ePass">Nova senha temporária (opcional, mín. 12)</label><input id="ePass" type="text" autocomplete="off" placeholder="Deixe vazio para não alterar">`}`,
+  async()=>{await api('adm_atualizar_usuario',{id:u.id,ativo:self?true:v('eAct')==='true',departamento:v('eDep')});const p=v('ePass');if(p)await api('adm_redefinir_senha',{id:u.id,senha:p});await after('Usuário atualizado'+(p?' — senha temporária definida':''))},'Salvar');
+}
+
+/* ---------- início ---------- */
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')signin($('btnLogin'))});
+sb.auth.getSession().then(({data})=>{if(data&&data.session)enter().catch(e=>logout(friendly(e.message)))});
+
+</script>
+</body>
+</html>
