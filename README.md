@@ -2,7 +2,8 @@
 
 **Versão:** 1.0 (Supabase), novembro/2026
 **Banco:** Supabase, projeto `metta-x` (região São Paulo, org ALS NEGOCIOS, plano gratuito)
-**App:** um único `index.html` (HTML + JS) que conversa com o Supabase. Publicação prevista no GitHub Pages, repositório `metta-x`.
+**App:** um único `index.html` (HTML + JS) que conversa com o Supabase.
+**Link:** https://andersonluiznegocios-code.github.io/metta-x/ (GitHub Pages, repositório `andersonluiznegocios-code/metta-x`, branch main)
 
 ## Perfis
 | Perfil | O que pode |
@@ -56,7 +57,6 @@ A tabela fica em `faixas_desafio`. O bônus já fechado guarda a faixa e o % usa
 - Troca de senha obrigatória no primeiro acesso, com mínimo de 12 caracteres. Usuário inativo fica bloqueado no login.
 
 ## Pendências
-- Publicar o link fixo no GitHub Pages (repositório `metta-x`).
 - No Supabase: Authentication → desligar "Allow new users to sign up". Quem se cadastra sozinho já é barrado, mas fica mais limpo.
 - Desativar os usuários "(teste)" quando a equipe real estiver cadastrada.
 - Importar o histórico da planilha antiga, se necessário.
